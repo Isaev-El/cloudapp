@@ -28,4 +28,13 @@ app.MapGet("/db-test", async () =>
     }
 });
 
+app.MapGet("/info", () => Results.Ok(new
+{
+    app = "CloudApp",
+    version = "1.1.0",
+    runtime = ".NET 10",
+    server = Environment.MachineName,
+    os = Environment.OSVersion.ToString()
+}));
+
 app.Run("http://0.0.0.0:5000");
